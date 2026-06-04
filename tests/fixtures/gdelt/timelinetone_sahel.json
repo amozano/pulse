@@ -1,0 +1,13 @@
+{
+  "timeline": [
+    {
+      "series": "Average Tone",
+      "data": [
+        {"date": "20260601T000000Z", "value": -2.5},
+        {"date": "20260602T000000Z", "value": -3.1},
+        {"date": "20260603T000000Z", "value": -4.8},
+        {"date": "20260604T000000Z", "value": -4.2}
+      ]
+    }
+  ]
+}

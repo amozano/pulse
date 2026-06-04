@@ -1,0 +1,7 @@
+{
+  "timeline": [
+    {"series": "Mali", "data": [{"date": "20260601T000000Z", "value": 50}, {"date": "20260602T000000Z", "value": 70}]},
+    {"series": "France", "data": [{"date": "20260601T000000Z", "value": 30}, {"date": "20260602T000000Z", "value": 25}]},
+    {"series": "United States", "data": [{"date": "20260601T000000Z", "value": 10}, {"date": "20260602T000000Z", "value": 12}]}
+  ]
+}

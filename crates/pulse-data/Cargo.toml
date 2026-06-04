@@ -1,0 +1,16 @@
+[package]
+name = "pulse-data"
+description = "PULSE data layer — GDELT DOC 2.0 client + DuckDB cache/store + normalizers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pulse-core.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+duckdb.workspace = true

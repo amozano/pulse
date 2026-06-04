@@ -1,0 +1,10 @@
+{
+  "articles": [
+    {"url": "https://example-news.ml/a1", "url_mobile": "", "title": "Sahel security worsens amid coup fears", "seendate": "20260601T120000Z", "socialimage": "https://img.example/1.jpg", "domain": "example-news.ml", "language": "English", "sourcecountry": "Mali"},
+    {"url": "https://lemonde.example/a2", "url_mobile": "", "title": "Le Sahel face a une nouvelle crise", "seendate": "20260601T133000Z", "socialimage": "https://img.example/2.jpg", "domain": "lemonde.example", "language": "French", "sourcecountry": "France"},
+    {"url": "https://example-news.ml/a3", "url_mobile": "", "title": "Mali junta consolidates power", "seendate": "20260602T090000Z", "socialimage": "", "domain": "example-news.ml", "language": "English", "sourcecountry": "Mali"},
+    {"url": "https://reuters.example/a4", "url_mobile": "", "title": "Regional bloc weighs response to Sahel instability", "seendate": "20260602T150000Z", "socialimage": "https://img.example/4.jpg", "domain": "reuters.example", "language": "English", "sourcecountry": "United Kingdom"},
+    {"url": "https://lemonde.example/a5", "url_mobile": "", "title": "Niger: tensions persistantes", "seendate": "20260603T080000Z", "socialimage": "", "domain": "lemonde.example", "language": "French", "sourcecountry": "France"},
+    {"url": "", "title": "Should be skipped (no url)", "seendate": "20260603T080000Z", "domain": "broken.example", "language": "English", "sourcecountry": "Mali"}
+  ]
+}

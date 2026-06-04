@@ -1,0 +1,19 @@
+[package]
+name = "pulsectl"
+description = "PULSE CLI — runs the GDELT ingest → DuckDB analytics slice end-to-end."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pulsectl"
+path = "src/main.rs"
+
+[dependencies]
+pulse-core.workspace = true
+pulse-pipeline.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

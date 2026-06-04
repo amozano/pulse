@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSE — Cognitive Culturomics Engine</title>
+    <meta name="description" content="An LLM-native, real-time observatory of global news tone, emotion, and narratives across time and space.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <div class="logo">PUL<span>SE</span></div>
+            <div class="tagline">Cognitive Culturomics Engine · global tone × time × space</div>
+        </div>
+        <div class="query-bar">
+            <input id="query" type="text" placeholder="Topic or region (e.g. Sahel stability, semiconductor trade)…" />
+            <button id="send">Analyze</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <main class="grid" id="figures">
+            <section class="card"><h3>Emotional Tone (cognitive)</h3>
+                <div class="chart" id="fig-radar"></div>
+                <div id="tone-meta" class="muted">Run a query to read the coverage's emotional tone.</div>
+            </section>
+            <section class="card"><h3>Tone &amp; Volume over time</h3>
+                <div class="chart" id="fig-timeline"></div>
+                <div id="timeline-meta" class="muted"></div>
+            </section>
+            <section class="card"><h3>Coverage by source country</h3>
+                <div class="chart" id="fig-geo"></div>
+            </section>
+            <section class="card"><h3>Competing narratives &amp; languages</h3>
+                <div class="chart" id="fig-narrative"></div>
+                <div id="narrative-meta" class="muted"></div>
+            </section>
+            <section class="card"><h3>Instability forecast</h3>
+                <div class="chart" id="fig-forecast"></div>
+                <div id="forecast-meta"></div>
+            </section>
+            <section class="card span2"><h3>Culturomics Brief</h3>
+                <div id="brief" class="brief"><p class="empty">The synthesized brief will appear here.</p></div>
+            </section>
+        </main>
+
+        <aside class="trace">
+            <div class="card">
+                <h3>Pipeline</h3>
+                <div class="stages" id="stages">
+                    <div class="stage" data-stage="retrieval"><span class="dot"></span> Retrieval (GDELT + Search)</div>
+                    <div class="stage" data-stage="analysis"><span class="dot"></span> Analysis (tone · narrative)</div>
+                    <div class="stage" data-stage="synthesis"><span class="dot"></span> Synthesis (brief)</div>
+                </div>
+            </div>
+            <div class="card" style="flex:1; display:flex; flex-direction:column;">
+                <h3>Agent trace</h3>
+                <div class="trace-log" id="trace-log"><div class="empty">Live agent activity streams here.</div></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/static/js/figures.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "timeline": [
+    {
+      "series": "Volume Intensity",
+      "data": [
+        {"date": "20260601T000000Z", "value": 120},
+        {"date": "20260602T000000Z", "value": 185},
+        {"date": "20260603T000000Z", "value": 240},
+        {"date": "20260604T000000Z", "value": 160}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# PULSE — a Cognitive Culturomics Engine (Rust workspace). See docs/architecture/RUST_ARCHITECTURE.md.
+# Implemented: GDELT ingest → DuckDB analytics (pulse-core/-data/-analytics/-pipeline), served over
+# HTTP/SSE by pulse-server. Planned crates (pulse-vector, pulse-agents) per docs/architecture/ROADMAP.md.
+[workspace]
+resolver = "2"
+members = [
+    "crates/pulse-core",
+    "crates/pulse-data",
+    "crates/pulse-analytics",
+    "crates/pulse-pipeline",
+    "crates/pulse-server",
+    "crates/pulsectl",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+pulse-core = { path = "crates/pulse-core" }
+pulse-data = { path = "crates/pulse-data" }
+pulse-analytics = { path = "crates/pulse-analytics" }
+pulse-pipeline = { path = "crates/pulse-pipeline" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+sha1 = "0.10"
+thiserror = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "net", "signal"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+duckdb = { version = "1", features = ["bundled"] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+
+# serving (pulse-server)
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "timeout", "cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+futures = "0.3"
+
+[profile.release]
+lto = "thin"

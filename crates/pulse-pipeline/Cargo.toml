@@ -1,0 +1,16 @@
+[package]
+name = "pulse-pipeline"
+description = "PULSE analysis pipeline — GDELT ingest → DuckDB analytics, as a reusable library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pulse-core.workspace = true
+pulse-data.workspace = true
+pulse-analytics.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

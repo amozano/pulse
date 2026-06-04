@@ -1,0 +1,111 @@
+/* PULSE Observatory — design tokens (doc 06 §1). */
+:root {
+    --bg-base: #09070f;
+    --bg-surface: rgba(20, 16, 35, 0.55);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --primary: #7c3aed;
+    --primary-glow: rgba(124, 58, 237, 0.22);
+    --secondary: #06b6d4;
+    --secondary-glow: rgba(6, 182, 212, 0.18);
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-red: #ef4444;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --font-header: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(circle at 85% 10%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                      radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.10) 0%, transparent 45%);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+}
+
+header.topbar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 24px; border-bottom: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 10;
+    background: rgba(9, 7, 15, 0.7);
+}
+.logo { font-family: var(--font-header); font-weight: 800; font-size: 1.25rem; }
+.logo span { color: var(--secondary); }
+.tagline { color: var(--text-muted); font-size: 0.8rem; }
+.query-bar { margin-left: auto; display: flex; gap: 8px; width: min(620px, 55%); }
+.query-bar input {
+    flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-glass);
+    background: var(--bg-surface); color: var(--text-primary); font-size: 0.9rem;
+}
+.query-bar button {
+    padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-weight: 600;
+}
+.query-bar button:disabled { opacity: 0.5; cursor: progress; }
+
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 18px; padding: 18px 24px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-content: start; }
+.card {
+    background: var(--bg-surface); border: 1px solid var(--border-glass);
+    border-radius: 16px; padding: 16px; backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.card.span2 { grid-column: span 2; }
+.card h3 {
+    font-family: var(--font-header); font-size: 0.85rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--secondary); margin-bottom: 10px;
+}
+.chart { width: 100%; height: 240px; }
+.chart.tall { height: 300px; }
+.muted { color: var(--text-muted); font-size: 0.85rem; }
+
+/* meta lines */
+.meta-pill {
+    display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem;
+    background: var(--primary-glow); margin: 4px 6px 0 0;
+}
+.divergence-note {
+    margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--accent-yellow);
+    background: rgba(245, 158, 11, 0.08); border-radius: 4px; font-size: 0.82rem;
+}
+
+/* forecast */
+.forecast-line { font-size: 0.9rem; margin: 6px 0; }
+.risk-escalating { color: var(--accent-red); font-weight: 700; }
+.risk-de-escalating { color: var(--accent-green); font-weight: 700; }
+.risk-stable, .risk-uncertain { color: var(--accent-yellow); font-weight: 700; }
+.caveats { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+.caveats li { margin-left: 16px; }
+
+/* brief */
+.brief h4 { font-family: var(--font-header); color: var(--secondary); margin: 12px 0 6px; font-size: 0.95rem; }
+.brief ul { margin-left: 18px; } .brief li { margin: 4px 0; }
+.brief .cite { font-size: 0.75rem; color: var(--text-muted); word-break: break-all; }
+
+/* agent trace sidebar */
+aside.trace { display: flex; flex-direction: column; gap: 10px; }
+.stages { display: flex; flex-direction: column; gap: 6px; }
+.stage {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--border-glass); background: var(--bg-surface); font-size: 0.82rem; color: var(--text-secondary);
+}
+.stage.active { border-color: var(--secondary); color: var(--text-primary); box-shadow: 0 0 0 1px var(--secondary-glow); }
+.stage.done { color: var(--accent-green); }
+.stage .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.stage.active .dot { background: var(--secondary); animation: pulse 1.2s infinite; }
+.stage.done .dot { background: var(--accent-green); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.trace-log {
+    flex: 1; min-height: 200px; max-height: 50vh; overflow-y: auto; font-size: 0.78rem;
+    background: rgba(0,0,0,0.25); border: 1px solid var(--border-glass); border-radius: 10px; padding: 10px;
+}
+.trace-log .row { margin-bottom: 6px; line-height: 1.35; }
+.trace-log .who { color: var(--secondary); font-weight: 600; }
+.empty { color: var(--text-muted); font-style: italic; padding: 20px; text-align: center; }
+
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .card.span2 { grid-column: auto; } }

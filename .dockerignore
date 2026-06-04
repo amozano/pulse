@@ -1,0 +1,9 @@
+# Docker build context — keep crates/, Cargo.*, and tests/fixtures; drop everything else.
+.git
+target
+.venv
+.pulse
+web
+docs
+*.md
+.env
